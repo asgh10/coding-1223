@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /* 링크 가상 클래스 선택자 */
+        a:link{ /* 한번도 방문한 적 없는 링크일 때 선택 */
+            color:orange;
+        }
+
+        a:visited{ /* 반대도 한번이라도 방문한 적 있을 때 선택 */
+            color:green;
+        }
+
+
+
+        /* 동적 가상 클래스 선택자 */
+        a:hover{ /* 요소에 마우스를 올리면 해당 태그를 선택 */
+            color:red;
+        }
+
+        a:active{ /* 마우스로 클릭하고 있는 동안 태그를 선택 */
+            color:purple;
+        }
+
+        
+        /* 입력 요소 가상 클래스 선택자 */
+        input:focus{ /* 입력요소에 커서가 활성화 되면 스타일 적용 */
+            color:blue;
+        }
+
+        input:checked + label{ /* 체크 박스가 표시되어 있다면 체크박스 스타일 적용 ( 다음 코드는 label 태그의 텍스트에 빨간색 스타일을 적용한 것이다 ) */
+            color:red; 
+        }       
+
+        input:disabled, button:disabled{ /* 요소가 비활성화 되어 있다면 스타일 적용 */
+            background-color: #ccc;
+        }
+    
+        input:enabled, button:enabled{ /* 상호작용 요소가 활성화 되어 있으면 스타일 적용 ( disabled와 반대 ) */
+            background-color: #ccc;
+        }
+
+
+        /* 구조적 가상 클래스 선택자  */
+        li:first-child{ /* 부모인 E 요소의 첫번째 자식 요소를 선택 li 태그중 첫 번째 요소 수박의 색을 바꿈 */
+            color:chartreuse;
+        }
+
+        li:last-child{ /* 부모인 E 요소의 마지막 자식 요소를 선택 li 태그중 마지막 요소 수박의 색을 바꿈 */
+            color:chartreuse;
+        }
+
+        p:nth-child(1){ /* 부모의 모든 자식 요소중 n번째 자식 요소가 맞으면 선택한다 */
+            color:red;
+        }
+
+        p:nth-of-type(2){ /* 부모 요소의 자식 요소중 n번째로 등장하는 E요소를 선택 */
+            color:orange;
+        }
+
+        p:first-of-type{ /* 부모의 자식중에서 첫 번째로 등장하는 E 요소를 선택한다 */
+            color:pink;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://google.com" target="_blank">구글 링크</a>
+    <a href="https://naver.com" target="_blank">네이버 링크</a> <br>
+
+
+    <label for="userid">아이디</label>
+    <input type="text" id="userid"> <br>
+
+    <label for="passwd">비밀번호</label>
+    <input type="password" id="passwd"> <br>
+
+    <input type="checkbox" id="apple">
+    <label for="apple">사과</label> <br>
+
+    <input type="checkbox" id="banana">
+    <label for="banana">바나나</label> <br>
+
+    <label for="del">삭제</label>
+    <input type="text" id="del" disabled> <br>
+
+    <label for="del_2">삭제</label>
+    <button id="del_2" disabled>삭제</button> <br>
+
+    <ul>
+        <li>사과</li>
+        <li>바나나</li>
+        <li>포도</li>
+        <li>수박</li>
+    </ul>
+
+    <p>Lorem1</p> <!-- body태그의 첫 번째 "등장" 이라서 스타일 적용 ( first-of-type ) -->
+    <div>
+        <p>lorem2</p> <!-- div의 첫번째 자식이기에 스타일 적용 (nth-child) -->
+        <p>lorem3</p> <!-- div 두번째 등장으로 스타일 선택 (nth-or-type) -->
+    </div>
+    <div>
+        <p>lorem4</p> <!-- div의 첫번째 자식이기에 스타일 적용 (nth-child) -->
+        <p>lorem5</p> <!-- div 두번째 등장으로 스타일 선택 (nth-or-type) -->
+    </div>
+    
+    <!-- nth-last-child(n) 선택자는 찾는 기분이 부모요소의 끝에서 부터 ㅎ라는 것만 빼면 nth-child(n)과 똑같다 예를 드면 다음과 같이 했고 선택자만 바꿨다면 부모요소에서 끝에서 부터 두 번째 자식 요소가 p태그일 때 선택한다 -->
+
+    <p>html 태그</p> <!-- div 두번째 등장으로 스타일 선택 (nth-or-type) 자식 요소가 아닌 등장 순 이기에 적용 -->
+
+    <!-- nth-last-of-type 이것도 마찬가지로 nth-of-type와 다른 것은 요소를 마지막에서 부터 찾는 점을 빼고 nth-of-type와 같기에 가볍게 넘어간다 -->
+    <!-- last-of-type 이건 마지막에 등장하는 요소를 선택한다 -->
+    
+</body>
+</html>
